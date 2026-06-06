@@ -1,0 +1,1284 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>TabularHost ISP Billing � Complete WiFi & Hotspot Billing Solution</title>
+<meta name="description" content="Enterprise WiFi billing system for ISPs, hotels, cafes, and public hotspots. Automated voucher management, user authentication, and payment integration.">
+<meta name="keywords" content="wifi billing, hotspot billing, isp management, voucher system, mikrotik billing, captive portal">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ========================================
+   TABULARHOST ISP BILLING - LANDING PAGE
+   WiFi & Hotspot Billing System Focus
+   ======================================== */
+:root {
+  --primary: #e8913a;
+  --primary-dark: #c47820;
+  --primary-light: #fdf3e7;
+  --secondary: #1a2a4f;
+  --secondary-dark: #0f1a30;
+  --accent: #00d4aa;
+  --dark: #0a0e1a;
+  --darker: #060810;
+  --gray-100: #f8f9fc;
+  --gray-200: #eef2f8;
+  --gray-600: #6c757d;
+  --gray-800: #2c3e50;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --border-radius-sm: 8px;
+  --border-radius-md: 12px;
+  --border-radius-lg: 20px;
+  --border-radius-xl: 28px;
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+  --shadow-xl: 0 24px 48px rgba(0,0,0,0.16);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--gray-100);
+  color: var(--dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Navigation */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.navbar.scrolled {
+  padding: 0.75rem 2rem;
+  box-shadow: var(--shadow-md);
+}
+
+.nav-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border-radius: var(--border-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: white;
+  font-family: 'Space Grotesk', monospace;
+}
+
+.logo-text {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--dark);
+  font-family: 'Space Grotesk', monospace;
+}
+
+.logo-text span {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-links a {
+  color: var(--gray-800);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.btn-nav {
+  background: var(--primary);
+  color: white !important;
+  padding: 0.5rem 1.25rem;
+  border-radius: 100px;
+}
+
+.btn-nav:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.mobile-menu {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--dark);
+}
+
+/* Hero Section */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 7rem 2rem 4rem;
+  background: linear-gradient(135deg, #fff 0%, var(--primary-light) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background: radial-gradient(circle at 100% 50%, rgba(232, 145, 58, 0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(232, 145, 58, 0.1);
+  border: 1px solid rgba(232, 145, 58, 0.2);
+  border-radius: 100px;
+  padding: 0.4rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+  color: var(--secondary);
+  font-family: 'Space Grotesk', monospace;
+}
+
+.hero-title .highlight {
+  color: var(--primary);
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--gray-600);
+  margin-bottom: 2rem;
+  max-width: 500px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.stat-number {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--primary);
+  font-family: 'Space Grotesk', monospace;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  color: var(--gray-600);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  padding: 0.875rem 2rem;
+  border-radius: 100px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(232, 145, 58, 0.3);
+}
+
+.btn-secondary {
+  background: white;
+  border: 1px solid var(--gray-200);
+  color: var(--gray-800);
+  padding: 0.875rem 2rem;
+  border-radius: 100px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Dashboard Mockup */
+.dashboard-mock {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.mock-header {
+  background: var(--secondary);
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.mock-dots {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.mock-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.mock-dot.red { background: #ff5f56; }
+.mock-dot.yellow { background: #ffbd2e; }
+.mock-dot.green { background: #27c93f; }
+
+.mock-url {
+  background: rgba(255,255,255,0.1);
+  border-radius: 6px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.7);
+  margin-left: 1rem;
+}
+
+.mock-content {
+  padding: 1.5rem;
+  background: var(--gray-100);
+}
+
+.mock-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.mock-stat-card {
+  background: white;
+  padding: 1rem;
+  border-radius: var(--border-radius-md);
+  border: 1px solid var(--gray-200);
+}
+
+.mock-stat-value {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.mock-stat-label {
+  font-size: 0.65rem;
+  color: var(--gray-600);
+  text-transform: uppercase;
+}
+
+.mock-vouchers {
+  background: white;
+  border-radius: var(--border-radius-md);
+  padding: 1rem;
+  border: 1px solid var(--gray-200);
+}
+
+.mock-voucher-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--gray-200);
+  font-size: 0.8rem;
+}
+
+.mock-voucher-code {
+  font-family: monospace;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.mock-status {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 100px;
+  background: rgba(16, 185, 129, 0.1);
+  color: var(--success);
+}
+
+/* Features Section */
+.features {
+  padding: 6rem 2rem;
+  background: white;
+}
+
+.section-container {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+}
+
+.section-badge {
+  display: inline-block;
+  background: rgba(232, 145, 58, 0.1);
+  color: var(--primary);
+  padding: 0.3rem 1rem;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--secondary);
+  margin-bottom: 1rem;
+  font-family: 'Space Grotesk', monospace;
+}
+
+.section-subtitle {
+  color: var(--gray-600);
+  font-size: 1rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.feature-card {
+  padding: 2rem;
+  background: var(--gray-100);
+  border-radius: var(--border-radius-lg);
+  transition: all 0.3s ease;
+  border: 1px solid var(--gray-200);
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+
+.feature-icon {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, var(--primary-light) 0%, rgba(232,145,58,0.2) 100%);
+  border-radius: var(--border-radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.feature-icon i {
+  font-size: 1.5rem;
+  color: var(--primary);
+}
+
+.feature-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.75rem;
+  color: var(--secondary);
+}
+
+.feature-card p {
+  color: var(--gray-600);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+/* Integration Section */
+.integrations {
+  padding: 6rem 2rem;
+  background: var(--gray-100);
+}
+
+.integration-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.integration-item {
+  background: white;
+  padding: 2rem;
+  border-radius: var(--border-radius-md);
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid var(--gray-200);
+}
+
+.integration-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary);
+}
+
+.integration-item i {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 1rem;
+}
+
+.integration-item h4 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.integration-item p {
+  font-size: 0.75rem;
+  color: var(--gray-600);
+}
+
+/* Pricing Section */
+.pricing {
+  padding: 6rem 2rem;
+  background: white;
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.pricing-card {
+  background: var(--gray-100);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem;
+  transition: all 0.3s ease;
+  border: 1px solid var(--gray-200);
+  position: relative;
+}
+
+.pricing-card.popular {
+  border: 2px solid var(--primary);
+  transform: scale(1.02);
+  box-shadow: var(--shadow-lg);
+}
+
+.popular-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary);
+  color: white;
+  padding: 0.25rem 1rem;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.pricing-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: var(--secondary);
+}
+
+.pricing-price {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 1rem 0;
+  font-family: 'Space Grotesk', monospace;
+}
+
+.pricing-price span {
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  font-weight: 400;
+}
+
+.pricing-features {
+  list-style: none;
+  margin: 1.5rem 0;
+}
+
+.pricing-features li {
+  padding: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--gray-800);
+}
+
+.pricing-features i {
+  color: var(--success);
+  font-size: 0.8rem;
+}
+
+.pricing-btn {
+  display: block;
+  text-align: center;
+  background: white;
+  border: 1px solid var(--gray-200);
+  padding: 0.75rem;
+  border-radius: 100px;
+  text-decoration: none;
+  color: var(--secondary);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.pricing-btn:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* Testimonials */
+.testimonials {
+  padding: 6rem 2rem;
+  background: var(--gray-100);
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.testimonial-card {
+  background: white;
+  padding: 2rem;
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--gray-200);
+}
+
+.testimonial-stars {
+  color: var(--warning);
+  margin-bottom: 1rem;
+}
+
+.testimonial-text {
+  font-size: 0.95rem;
+  color: var(--gray-800);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.author-avatar {
+  width: 45px;
+  height: 45px;
+  background: var(--primary-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.author-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.author-role {
+  font-size: 0.7rem;
+  color: var(--gray-600);
+}
+
+/* CTA Section */
+.cta {
+  padding: 5rem 2rem;
+  background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+  text-align: center;
+  color: white;
+}
+
+.cta h2 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  margin-bottom: 1rem;
+}
+
+.cta p {
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  opacity: 0.9;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta .btn-primary {
+  background: var(--primary);
+}
+
+.cta .btn-secondary {
+  background: transparent;
+  border-color: rgba(255,255,255,0.3);
+  color: white;
+}
+
+.cta .btn-secondary:hover {
+  border-color: white;
+  background: rgba(255,255,255,0.1);
+}
+
+/* Footer */
+.footer {
+  background: var(--secondary-dark);
+  color: rgba(255,255,255,0.7);
+  padding: 4rem 2rem 2rem;
+}
+
+.footer-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+  gap: 3rem;
+}
+
+.footer-logo .logo-text {
+  color: white;
+}
+
+.footer-logo p {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.footer h4 {
+  color: white;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.footer-links {
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: var(--primary);
+}
+
+.footer-contact p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.footer-bottom {
+  max-width: 1280px;
+  margin: 2rem auto 0;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  text-align: center;
+  font-size: 0.8rem;
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .hero-desc {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .hero-cta {
+    justify-content: center;
+  }
+  
+  .hero-stats {
+    justify-content: center;
+  }
+  
+  .footer-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: white;
+    flex-direction: column;
+    padding: 2rem;
+    gap: 1rem;
+    box-shadow: var(--shadow-lg);
+  }
+  
+  .nav-links.open {
+    display: flex;
+  }
+  
+  .mobile-menu {
+    display: block;
+  }
+}
+
+@media (max-width: 640px) {
+  .pricing-grid,
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .hero-stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+  <a href="/" class="logo">
+    <img src="https://billing.tabularhost.shop/dashboard/assets/icons/icon-144.png" alt="TabularHost Logo" class="logo-img" style="width: 42px; height: 42px; object-fit: contain;">
+    <span class="logo-text">TabularHost<span>.</span></span>
+  </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" class="active">Home</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#integrations">Integrations</a>
+      <a href="/dashboard/login.php" class="btn-nav">Login</a>
+      <a href="/dashboard/register.php" class="btn-nav" style="background: var(--secondary);">Start Free</a>
+    </div>
+    <button class="mobile-menu" id="mobileMenu">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-container">
+    <div>
+      <div class="hero-badge">
+        <i class="fas fa-wifi"></i> Complete WiFi Billing Solution
+      </div>
+      <h1 class="hero-title">
+        Manage Your <span class="highlight">WiFi Business</span><br>Like Never Before
+      </h1>
+      <p class="hero-desc">
+        All-in-one billing platform for ISPs, hotels, cafes, and public hotspots. Automated vouchers, user management, and payment processing.
+      </p>
+      <div class="hero-cta">
+        <a href="/dashboard/register.php" class="btn-primary">
+          <i class="fas fa-rocket"></i> Start Free Trial
+        </a>
+        <a href="#features" class="btn-secondary">
+          <i class="fas fa-play"></i> See How It Works
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-number">500+</div>
+          <div class="stat-label">Active Hotspots</div>
+        </div>
+        <div>
+          <div class="stat-number">50K+</div>
+          <div class="stat-label">Daily Users</div>
+        </div>
+        <div>
+          <div class="stat-number">99.9%</div>
+          <div class="stat-label">Uptime</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="dashboard-mock">
+        <div class="mock-header">
+          <div class="mock-dots">
+            <div class="mock-dot red"></div>
+            <div class="mock-dot yellow"></div>
+            <div class="mock-dot green"></div>
+          </div>
+          <div class="mock-url">app.tabularhost.com/dashboard</div>
+        </div>
+        <div class="mock-content">
+          <div class="mock-stats">
+            <div class="mock-stat-card">
+              <div class="mock-stat-value">1,284</div>
+              <div class="mock-stat-label">Active Vouchers</div>
+            </div>
+            <div class="mock-stat-card">
+              <div class="mock-stat-value">KES 45,200</div>
+              <div class="mock-stat-label">Today's Revenue</div>
+            </div>
+            <div class="mock-stat-card">
+              <div class="mock-stat-value">342</div>
+              <div class="mock-stat-label">Online Users</div>
+            </div>
+          </div>
+          <div class="mock-vouchers">
+            <div class="mock-voucher-row">
+              <span class="mock-voucher-code">WIFI-DAILY-8XK9P</span>
+              <span class="mock-status">Active</span>
+              <span>KES 50</span>
+            </div>
+            <div class="mock-voucher-row">
+              <span class="mock-voucher-code">WIFI-WEEKLY-2M7NQ</span>
+              <span class="mock-status">Active</span>
+              <span>KES 300</span>
+            </div>
+            <div class="mock-voucher-row">
+              <span class="mock-voucher-code">WIFI-MONTHLY-5R3TZ</span>
+              <span class="mock-status">Expiring Soon</span>
+              <span>KES 1,000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="features" id="features">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-badge">Why Choose Us</div>
+      <h2 class="section-title">Everything You Need to Run Your WiFi Business</h2>
+      <p class="section-subtitle">Powerful tools for voucher management, user authentication, and revenue tracking</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-ticket-alt"></i></div>
+        <h3>Voucher Management</h3>
+        <p>Generate bulk vouchers, set custom pricing, expiry dates, bandwidth limits, and data caps. Print or share digitally.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-user-check"></i></div>
+        <h3>User Authentication</h3>
+        <p>Captive portal integration with social login, SMS verification, and MAC address binding for secure access.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Real-time Analytics</h3>
+        <p>Track usage patterns, peak hours, user behavior, and revenue in real-time with beautiful dashboards.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-credit-card"></i></div>
+        <h3>Payment Integration</h3>
+        <p>M-Pesa, Paystack, Stripe, and bank transfers. Auto-activate on payment confirmation.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-router"></i></div>
+        <h3>MikroTik Integration</h3>
+        <p>Seamless integration with MikroTik routers for automatic bandwidth management and session control.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-bell"></i></div>
+        <h3>SMS & Email Alerts</h3>
+        <p>Automated expiry notifications, low balance alerts, and promotional campaigns via SMS/Email.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Integrations Section -->
+<section class="integrations" id="integrations">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-badge">Integrations</div>
+      <h2 class="section-title">Works With Your Favorite Tools</h2>
+      <p class="section-subtitle">Seamless integration with popular payment gateways and network hardware</p>
+    </div>
+    <div class="integration-grid">
+      <div class="integration-item">
+        <i class="fas fa-phone-alt"></i>
+        <h4>M-Pesa</h4>
+        <p>Lipa Na M-Pesa</p>
+      </div>
+      <div class="integration-item">
+        <i class="fas fa-credit-card"></i>
+        <h4>Paystack</h4>
+        <p>Card & Bank</p>
+      </div>
+      <div class="integration-item">
+        <i class="fas fa-bolt"></i>
+        <h4>MikroTik</h4>
+        <p>RouterOS API</p>
+      </div>
+      <div class="integration-item">
+        <i class="fas fa-chart-simple"></i>
+        <h4>WhatsApp</h4>
+        <p>Business API</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing Section -->
+<section class="pricing" id="pricing">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-badge">Pricing</div>
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <p class="section-subtitle">No hidden fees. Cancel anytime.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Starter</h3>
+        <div class="pricing-price">KES 500<span>/month</span></div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> Up to 500 daily users</li>
+          <li><i class="fas fa-check"></i> 1,000 vouchers/month</li>
+          <li><i class="fas fa-check"></i> Basic analytics</li>
+          <li><i class="fas fa-check"></i> Email support</li>
+          <li><i class="fas fa-check"></i> M-Pesa integration</li>
+        </ul>
+        <a href="/dashboard/register.php" class="pricing-btn">Get Started</a>
+      </div>
+      <div class="pricing-card popular">
+        <div class="popular-badge">Most Popular</div>
+        <h3>Business</h3>
+        <div class="pricing-price">KES 6,999<span>/month</span></div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> Up to 5,000 daily users</li>
+          <li><i class="fas fa-check"></i> Unlimited vouchers</li>
+          <li><i class="fas fa-check"></i> Advanced analytics + reports</li>
+          <li><i class="fas fa-check"></i> Priority support</li>
+          <li><i class="fas fa-check"></i> All payment gateways</li>
+          <li><i class="fas fa-check"></i> SMS notifications</li>
+        </ul>
+        <a href="/dashboard/register.php" class="pricing-btn">Get Started</a>
+      </div>
+      <div class="pricing-card">
+        <h3>Enterprise</h3>
+        <div class="pricing-price">Custom</div>
+        <ul class="pricing-features">
+          <li><i class="fas fa-check"></i> Unlimited users</li>
+          <li><i class="fas fa-check"></i> Dedicated infrastructure</li>
+          <li><i class="fas fa-check"></i> Custom integrations</li>
+          <li><i class="fas fa-check"></i> 24/7 phone support</li>
+          <li><i class="fas fa-check"></i> SLA guarantee</li>
+        </ul>
+        <a href="https://billing.tabularhost.shop/dashboard/index.php?section=tickets" class="pricing-btn">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <div class="section-container">
+    <div class="section-header">
+      <div class="section-badge">Testimonials</div>
+      <h2 class="section-title">Trusted by WiFi Entrepreneurs</h2>
+      <p class="section-subtitle">See what our customers are saying</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"TabularHost transformed our hotspot business. Voucher management is now effortless, and M-Pesa integration doubled our sales overnight."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">JM</div>
+          <div>
+            <div class="author-name">James Mwangi</div>
+            <div class="author-role">Owner, Nairobi WiFi Hubs</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"The MikroTik integration is seamless. We manage 50+ routers from a single dashboard. Revenue tracking has never been this easy."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">SK</div>
+          <div>
+            <div class="author-name">Sarah Kimani</div>
+            <div class="author-role">CTO, Coast Broadband</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">"Our hotel guests love the easy login process. The automated voucher expiry and SMS reminders save us hours of manual work daily."</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">PO</div>
+          <div>
+            <div class="author-name">Peter Omondi</div>
+            <div class="author-role">Manager, Sarova Hotels</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta">
+  <div class="section-container">
+    <h2>Ready to Grow Your WiFi Business?</h2>
+    <p>Join hundreds of ISPs and hotspot operators using TabularHost to manage their billing and users.</p>
+    <div class="cta-buttons">
+      <a href="/dashboard/register.php" class="btn-primary">
+        <i class="fas fa-calendar-check"></i> Start 14-Day Free Trial
+      </a>
+      <a href="https://billing.tabularhost.shop/dashboard/index.php?section=tickets" class="btn-secondary">
+        <i class="fas fa-headset"></i> Talk to Sales
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+
+<div class="footer-logo">
+  <a href="/" class="logo" style="text-decoration: none; gap: 0.75rem;">
+    <img src="https://billing.tabularhost.shop/dashboard/assets/icons/icon-144.png" alt="TabularHost Logo" style="width: 36px; height: 36px; object-fit: contain;">
+    <span class="logo-text" style="color: white; font-size: 1.2rem;">TabularHost<span>.</span></span>
+  </a>
+  <p style="margin-top: 1rem; font-size: 0.85rem; line-height: 1.7;">Complete WiFi billing and management platform for ISPs, hotels, cafes, and public hotspots across Africa.</p>
+</div>
+   <div>
+      <h4>Product</h4>
+      <ul class="footer-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#integrations">Integrations</a></li>
+        <li><a href="#">API Docs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul class="footer-links">
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Video Tutorials</a></li>
+        <li><a href="#">System Status</a></li>
+        <li><a href="#">Contact Support</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Contact</h4>
+      <p><i class="fas fa-envelope"></i> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="30434540405f424470445152455c5142585f43441e445f40">[email&#160;protected]</a></p>
+      <p><i class="fab fa-whatsapp"></i> +254 700 819451</p>
+      <p><i class="fas fa-phone"></i> +254 700 819451</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 TabularHost Solutions. All rights reserved. Built for African WiFi providers.</p>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// Mobile menu
+const mobileMenu = document.getElementById('mobileMenu');
+const navLinks = document.getElementById('navLinks');
+
+mobileMenu.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  const icon = mobileMenu.querySelector('i');
+  if (navLinks.classList.contains('open')) {
+    icon.classList.remove('fa-bars');
+    icon.classList.add('fa-times');
+  } else {
+    icon.classList.remove('fa-times');
+    icon.classList.add('fa-bars');
+  }
+});
+
+// Close mobile menu when clicking a link
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    const icon = mobileMenu.querySelector('i');
+    icon.classList.remove('fa-times');
+    icon.classList.add('fa-bars');
+  });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href === '#') return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Intersection Observer for animations
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: '0px 0px -50px 0px'
+};
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      observer.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+document.querySelectorAll('.feature-card, .pricing-card, .testimonial-card, .integration-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'all 0.6s ease';
+  observer.observe(el);
+});
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"451408e063264c718bd8ee305f11de54","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+  </html>
